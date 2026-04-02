@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS OS — Admin Suite</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="app">
+
+<!-- =====================================================
+     LOGIN PAGE
+     ===================================================== -->
+<div class="page active" id="page-login">
+  <div class="auth-split">
+
+    <!-- LEFT BRAND PANEL -->
+    <div class="auth-brand">
+      <div class="brand-noise"></div>
+      <div class="brand-grid"></div>
+      <div class="brand-inner">
+        <div class="brand-logo">
+          <span class="logo-hex">⬡</span> NEXUS
+        </div>
+        <div class="brand-tag">v3.0 &nbsp;·&nbsp; ADMIN SUITE</div>
+        <h1>Welcome back to<br/><em>your workspace</em></h1>
+        <p>Everything your team needs — analytics, users, messages, and reports unified in one cyber-powered platform.</p>
+        <div class="brand-stats">
+          <div class="bstat"><strong>$84K+</strong><span>REVENUE</span></div>
+          <div class="bstat"><strong>3.8K</strong><span>USERS</span></div>
+          <div class="bstat"><strong>94%</strong><span>UPTIME</span></div>
+        </div>
+        <div class="brand-blobs"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <div class="card-logo"><span class="logo-hex">⬡</span> NEXUS</div>
+        <h2>Sign In</h2>
+        <p class="sub">No account? <a href="#" onclick="goTo('page-register')">Initialize one →</a></p>
+
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" placeholder="operator@nexus.io"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fa fa-lock"></i>
+            <input type="password" placeholder="••••••••"/>
+            <i class="fa fa-eye toggle-pw" onclick="togglePw(this)"></i>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="check-label"><input type="checkbox"/> Remember session</label>
+          <a href="#" class="forgot">Recover access →</a>
+        </div>
+
+        <button class="btn-primary full" onclick="goTo('page-dashboard')">
+          AUTHENTICATE &nbsp;<i class="fa fa-arrow-right"></i>
+        </button>
+
+        <div class="divider"><span>OR CONTINUE WITH</span></div>
+
+        <div class="social-row">
+          <button class="btn-social"><i class="fab fa-google"></i> Google</button>
+          <button class="btn-social"><i class="fab fa-github"></i> GitHub</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =====================================================
+     REGISTER PAGE
+     ===================================================== -->
+<div class="page" id="page-register">
+  <div class="auth-split">
+
+    <div class="auth-brand">
+      <div class="brand-noise"></div>
+      <div class="brand-grid"></div>
+      <div class="brand-inner">
+        <div class="brand-logo"><span class="logo-hex">⬡</span> NEXUS</div>
+        <div class="brand-tag">v3.0 &nbsp;·&nbsp; ADMIN SUITE</div>
+        <h1>Initialize your<br/><em>mission today</em></h1>
+        <p>Join thousands of teams operating on Nexus to ship faster, move smarter, and scale further.</p>
+        <div class="brand-stats">
+          <div class="bstat"><strong>12K+</strong><span>TEAMS</span></div>
+          <div class="bstat"><strong>FREE</strong><span>TIER</span></div>
+          <div class="bstat"><strong>5★</strong><span>RATED</span></div>
+        </div>
+        <div class="brand-blobs"></div>
+      </div>
+    </div>
+
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <div class="card-logo"><span class="logo-hex">⬡</span> NEXUS</div>
+        <h2>Create Account</h2>
+        <p class="sub">Have an account? <a href="#" onclick="goTo('page-login')">Sign in →</a></p>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label>First Name</label>
+            <div class="input-wrap"><i class="fa fa-user"></i><input type="text" placeholder="John"/></div>
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <div class="input-wrap"><i class="fa fa-user"></i><input type="text" placeholder="Doe"/></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-wrap"><i class="fa fa-envelope"></i><input type="email" placeholder="operator@nexus.io"/></div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap"><i class="fa fa-lock"></i><input type="password" placeholder="Create secure passphrase"/></div>
+        </div>
+
+        <div class="field">
+          <label>Organization <span style="opacity:.4;font-weight:300;font-family:'Rajdhani',sans-serif;letter-spacing:0">(optional)</span></label>
+          <div class="input-wrap"><i class="fa fa-building"></i><input type="text" placeholder="Nexus Corp."/></div>
+        </div>
+
+        <button class="btn-primary full" onclick="goTo('page-dashboard')">
+          INITIALIZE &nbsp;<i class="fa fa-arrow-right"></i>
+        </button>
+        <p class="terms">By signing up you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Protocol</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =====================================================
+     DASHBOARD SHELL
+     ===================================================== -->
+<div class="page dash-shell" id="page-dashboard">
+
+  <!-- ═══ MOBILE BOTTOM NAV ═══ -->
+  <nav class="mobile-bottom-nav">
+    <a href="#" class="mobile-nav-item active" onclick="showSection('sec-home',document.querySelector('.nav-item'));setMobileNav(this)">
+      <i class="fa fa-home"></i><span>HOME</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('sec-analytics',null);setMobileNav(this)">
+      <i class="fa fa-chart-bar"></i><span>STATS</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('sec-users',null);setMobileNav(this)">
+      <i class="fa fa-users"></i><span>USERS</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('sec-messages',null);setMobileNav(this)">
+      <i class="fa fa-comments"></i><span>MSG</span>
+      <span class="mnav-badge">4</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('sec-settings',null);setMobileNav(this)">
+      <i class="fa fa-cog"></i><span>MORE</span>
+    </a>
+  </nav>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-hex" style="font-size:1.4rem;filter:drop-shadow(0 0 8px #00f5ff)">⬡</span>
+      <span class="logo-text">NEXUS</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN</div>
+      <a href="#" class="nav-item active" onclick="showSection('sec-home',this)">
+        <i class="fa fa-home"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('sec-analytics',this)">
+        <i class="fa fa-chart-bar"></i><span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('sec-reports',this)">
+        <i class="fa fa-file-alt"></i><span>Reports</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('sec-projects',this)">
+        <i class="fa fa-layer-group"></i><span>Projects</span>
+      </a>
+
+      <div class="nav-section-label">MANAGE</div>
+      <a href="#" class="nav-item" onclick="showSection('sec-users',this)">
+        <i class="fa fa-users"></i><span>Users</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('sec-messages',this)">
+        <i class="fa fa-comments"></i><span>Messages</span>
+        <span class="badge">4</span>
+      </a>
+
+      <div class="nav-section-label">SYSTEM</div>
+      <a href="#" class="nav-item" onclick="showSection('sec-settings',this)">
+        <i class="fa fa-cog"></i><span>Settings</span>
+      </a>
+      <a href="#" class="nav-item" onclick="goTo('page-login')">
+        <i class="fa fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">JD</div>
+      <div class="user-info">
+        <strong>John Doe</strong>
+        <span>ADMINISTRATOR</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeNotif()"></div>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="dash-main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+
+      <div class="topbar-search">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="SEARCH NEXUS OS…"/>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="toggleDark()" title="Toggle theme">
+          <i class="fa fa-sun" id="theme-icon"></i>
+        </button>
+
+        <div style="position:relative">
+          <button class="icon-btn notif-btn" onclick="toggleNotif()">
+            <i class="fa fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-header">ALERTS <span class="badge">3</span></div>
+            <div class="notif-item unread">
+              <i class="fa fa-user-plus"></i>
+              <div><strong>New operator registered</strong><span>2 min ago</span></div>
+            </div>
+            <div class="notif-item unread">
+              <i class="fa fa-chart-line"></i>
+              <div><strong>Revenue threshold reached</strong><span>1 hr ago</span></div>
+            </div>
+            <div class="notif-item">
+              <i class="fa fa-file-alt"></i>
+              <div><strong>Report compiled</strong><span>3 hrs ago</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-avatar" onclick="showSection('sec-settings',null)">JD</div>
+      </div>
+    </header>
+
+    <!-- ═══ SECTIONS ═══ -->
+    <div class="dash-content">
+
+      <!-- ─── HOME ─── -->
+      <section class="dash-section active" id="sec-home">
+        <div class="section-head">
+          <div>
+            <h2>DASHBOARD</h2>
+            <p>// Welcome back, John · System nominal</p>
+          </div>
+          <div class="head-actions">
+            <select class="filter-select">
+              <option>THIS MONTH</option>
+              <option>LAST MONTH</option>
+              <option>THIS YEAR</option>
+            </select>
+            <button class="btn-primary sm">+ NEW REPORT</button>
+          </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-grid">
+          <div class="stat-card c1">
+            <div class="stat-icon"><i class="fa fa-dollar-sign"></i></div>
+            <div class="stat-info">
+              <span>TOTAL REVENUE</span>
+              <strong>$84,250</strong>
+            </div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 12.5%</div>
+          </div>
+          <div class="stat-card c2">
+            <div class="stat-icon"><i class="fa fa-users"></i></div>
+            <div class="stat-info">
+              <span>ACTIVE USERS</span>
+              <strong>3,842</strong>
+            </div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 8.1%</div>
+          </div>
+          <div class="stat-card c3">
+            <div class="stat-icon"><i class="fa fa-shopping-cart"></i></div>
+            <div class="stat-info">
+              <span>NEW ORDERS</span>
+              <strong>1,295</strong>
+            </div>
+            <div class="stat-change down"><i class="fa fa-arrow-down"></i> 2.3%</div>
+          </div>
+          <div class="stat-card c4">
+            <div class="stat-icon"><i class="fa fa-star"></i></div>
+            <div class="stat-info">
+              <span>SATISFACTION</span>
+              <strong>94.6%</strong>
+            </div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 3.7%</div>
+          </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="card-head">
+              <h3>REVENUE OVERVIEW</h3>
+              <div class="legend">
+                <span class="dot v"></span>Revenue
+                <span class="dot o" style="margin-left:10px"></span>Expenses
+              </div>
+            </div>
+            <canvas id="revenueChart" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="card-head"><h3>TRAFFIC SOURCES</h3></div>
+            <canvas id="donutChart" height="180"></canvas>
+            <div class="donut-legend">
+              <div>
+                <span style="background:#00f5ff;box-shadow:0 0 6px #00f5ff;display:inline-block;width:8px;height:8px;border-radius:2px"></span>
+                Organic <strong>42%</strong>
+              </div>
+              <div>
+                <span style="background:#bf5af2;box-shadow:0 0 6px #bf5af2;display:inline-block;width:8px;height:8px;border-radius:2px"></span>
+                Paid <strong>28%</strong>
+              </div>
+              <div>
+                <span style="background:#ff2d78;box-shadow:0 0 6px #ff2d78;display:inline-block;width:8px;height:8px;border-radius:2px"></span>
+                Social <strong>18%</strong>
+              </div>
+              <div>
+                <span style="background:#30d158;box-shadow:0 0 6px #30d158;display:inline-block;width:8px;height:8px;border-radius:2px"></span>
+                Direct <strong>12%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div class="bottom-row">
+          <div class="table-card">
+            <div class="card-head">
+              <h3>RECENT TRANSACTIONS</h3>
+              <a href="#">View all →</a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>OPERATOR</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="avatar-cell"><div class="mini-av">AS</div>Alice Smith</div></td>
+                  <td style="font-family:var(--font-mono);font-size:.78rem">MAR·28</td>
+                  <td style="font-family:var(--font-mono);color:#00f5ff">$1,240</td>
+                  <td><span class="tag success">PAID</span></td>
+                </tr>
+                <tr>
+                  <td><div class="avatar-cell"><div class="mini-av">BJ</div>Bob Johnson</div></td>
+                  <td style="font-family:var(--font-mono);font-size:.78rem">MAR·27</td>
+                  <td style="font-family:var(--font-mono);color:#ffb340">$890</td>
+                  <td><span class="tag pending">PENDING</span></td>
+                </tr>
+                <tr>
+                  <td><div class="avatar-cell"><div class="mini-av">CL</div>Clara Lee</div></td>
+                  <td style="font-family:var(--font-mono);font-size:.78rem">MAR·26</td>
+                  <td style="font-family:var(--font-mono);color:#00f5ff">$3,100</td>
+                  <td><span class="tag success">PAID</span></td>
+                </tr>
+                <tr>
+                  <td><div class="avatar-cell"><div class="mini-av">DM</div>Dan Mills</div></td>
+                  <td style="font-family:var(--font-mono);font-size:.78rem">MAR·25</td>
+                  <td style="font-family:var(--font-mono);color:#ff2d78">$520</td>
+                  <td><span class="tag fail">FAILED</span></td>
+                </tr>
+                <tr>
+                  <td><div class="avatar-cell"><div class="mini-av">EK</div>Eva Kim</div></td>
+                  <td style="font-family:var(--font-mono);font-size:.78rem">MAR·24</td>
+                  <td style="font-family:var(--font-mono);color:#00f5ff">$2,750</td>
+                  <td><span class="tag success">PAID</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mini-card-col">
+            <div class="task-card">
+              <div class="card-head"><h3>TASKS</h3><span class="badge" style="background:var(--cyan);color:var(--void);box-shadow:0 0 8px var(--cyan)">5</span></div>
+              <ul class="task-list">
+                <li class="done"><i class="fa fa-check-circle"></i>Design review</li>
+                <li class="done"><i class="fa fa-check-circle"></i>API integration</li>
+                <li><i class="fa fa-circle"></i>Write Q2 report</li>
+                <li><i class="fa fa-circle"></i>User testing</li>
+                <li><i class="fa fa-circle"></i>Deploy v2.1</li>
+              </ul>
+            </div>
+            <div class="progress-card">
+              <div class="card-head"><h3>GOALS</h3></div>
+              <div class="prog-item">
+                <span>Revenue <strong>84%</strong></span>
+                <div class="prog-bar"><div class="prog-fill" style="width:84%;background:linear-gradient(90deg,#00f5ff,rgba(0,245,255,.4));color:#00f5ff"></div></div>
+              </div>
+              <div class="prog-item">
+                <span>Users <strong>67%</strong></span>
+                <div class="prog-bar"><div class="prog-fill" style="width:67%;background:linear-gradient(90deg,#bf5af2,rgba(191,90,242,.4));color:#bf5af2"></div></div>
+              </div>
+              <div class="prog-item">
+                <span>Orders <strong>52%</strong></span>
+                <div class="prog-bar"><div class="prog-fill" style="width:52%;background:linear-gradient(90deg,#30d158,rgba(48,209,88,.4));color:#30d158"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── ANALYTICS ─── -->
+      <section class="dash-section" id="sec-analytics">
+        <div class="section-head">
+          <div><h2>ANALYTICS</h2><p>// Deep-dive telemetry & data streams</p></div>
+          <button class="btn-primary sm"><i class="fa fa-download"></i> EXPORT</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card c1">
+            <div class="stat-icon"><i class="fa fa-eye"></i></div>
+            <div class="stat-info"><span>PAGE VIEWS</span><strong>128,400</strong></div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 22%</div>
+          </div>
+          <div class="stat-card c2">
+            <div class="stat-icon"><i class="fa fa-mouse-pointer"></i></div>
+            <div class="stat-info"><span>CLICK RATE</span><strong>4.28%</strong></div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 5%</div>
+          </div>
+          <div class="stat-card c3">
+            <div class="stat-icon"><i class="fa fa-clock"></i></div>
+            <div class="stat-info"><span>AVG SESSION</span><strong>3m 42s</strong></div>
+            <div class="stat-change down"><i class="fa fa-arrow-down"></i> 1.2%</div>
+          </div>
+          <div class="stat-card c4">
+            <div class="stat-icon"><i class="fa fa-undo"></i></div>
+            <div class="stat-info"><span>BOUNCE RATE</span><strong>38.5%</strong></div>
+            <div class="stat-change up"><i class="fa fa-arrow-up"></i> 0.8%</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="card-head"><h3>WEEKLY VISITOR STREAM</h3></div>
+            <canvas id="analyticsBarChart" height="230"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="card-head"><h3>DEVICE MATRIX</h3></div>
+            <canvas id="deviceChart" height="180"></canvas>
+            <div class="donut-legend">
+              <div><span style="background:#00f5ff;display:inline-block;width:8px;height:8px;border-radius:2px;box-shadow:0 0 6px #00f5ff"></span>Mobile <strong>54%</strong></div>
+              <div><span style="background:#bf5af2;display:inline-block;width:8px;height:8px;border-radius:2px;box-shadow:0 0 6px #bf5af2"></span>Desktop <strong>38%</strong></div>
+              <div><span style="background:#30d158;display:inline-block;width:8px;height:8px;border-radius:2px;box-shadow:0 0 6px #30d158"></span>Tablet <strong>8%</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── REPORTS ─── -->
+      <section class="dash-section" id="sec-reports">
+        <div class="section-head">
+          <div><h2>REPORTS</h2><p>// Generate &amp; manage data reports</p></div>
+          <button class="btn-primary sm">+ COMPILE REPORT</button>
+        </div>
+        <div class="report-grid">
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.15)">
+              <i class="fa fa-chart-line" style="color:#00f5ff;filter:drop-shadow(0 0 6px #00f5ff)"></i>
+            </div>
+            <div class="report-info">
+              <h4>REVENUE REPORT</h4>
+              <p>Monthly revenue breakdown &amp; projections</p>
+              <span>Updated 2h ago · v4.2</span>
+            </div>
+            <div class="report-actions">
+              <button class="btn-outline xs">VIEW</button>
+              <button class="btn-outline xs"><i class="fa fa-download"></i></button>
+            </div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(191,90,242,.08);border:1px solid rgba(191,90,242,.15)">
+              <i class="fa fa-users" style="color:#bf5af2;filter:drop-shadow(0 0 6px #bf5af2)"></i>
+            </div>
+            <div class="report-info">
+              <h4>USER REPORT</h4>
+              <p>User growth &amp; retention analysis</p>
+              <span>Updated 5h ago · v2.8</span>
+            </div>
+            <div class="report-actions">
+              <button class="btn-outline xs">VIEW</button>
+              <button class="btn-outline xs"><i class="fa fa-download"></i></button>
+            </div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(48,209,88,.07);border:1px solid rgba(48,209,88,.15)">
+              <i class="fa fa-shopping-bag" style="color:#30d158;filter:drop-shadow(0 0 6px #30d158)"></i>
+            </div>
+            <div class="report-info">
+              <h4>SALES REPORT</h4>
+              <p>Order &amp; conversion statistics</p>
+              <span>Updated 1d ago · v3.1</span>
+            </div>
+            <div class="report-actions">
+              <button class="btn-outline xs">VIEW</button>
+              <button class="btn-outline xs"><i class="fa fa-download"></i></button>
+            </div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(255,45,120,.07);border:1px solid rgba(255,45,120,.15)">
+              <i class="fa fa-globe" style="color:#ff2d78;filter:drop-shadow(0 0 6px #ff2d78)"></i>
+            </div>
+            <div class="report-info">
+              <h4>TRAFFIC REPORT</h4>
+              <p>Source &amp; campaign performance</p>
+              <span>Updated 3d ago · v1.9</span>
+            </div>
+            <div class="report-actions">
+              <button class="btn-outline xs">VIEW</button>
+              <button class="btn-outline xs"><i class="fa fa-download"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PROJECTS ─── -->
+      <section class="dash-section" id="sec-projects">
+        <div class="section-head">
+          <div><h2>PROJECTS</h2><p>// Active mission tracking</p></div>
+          <button class="btn-primary sm">+ INIT PROJECT</button>
+        </div>
+        <div class="project-grid">
+          <div class="project-card">
+            <div class="proj-top">
+              <span class="proj-tag" style="background:rgba(0,245,255,.08);color:#00f5ff;border:1px solid rgba(0,245,255,.2)">DESIGN</span>
+              <div class="proj-menu"><i class="fa fa-ellipsis-v"></i></div>
+            </div>
+            <h4>NEXUS REDESIGN</h4>
+            <p>Revamp the entire dashboard UI for enhanced operator experience.</p>
+            <div class="proj-prog">
+              <div class="prog-bar">
+                <div class="prog-fill" style="width:72%;background:linear-gradient(90deg,#00f5ff,rgba(0,245,255,.4));color:#00f5ff"></div>
+              </div>
+              <span>72%</span>
+            </div>
+            <div class="proj-footer">
+              <div class="team-stack">
+                <div class="mini-av">AS</div><div class="mini-av">BJ</div><div class="mini-av">CL</div>
+              </div>
+              <span class="proj-date"><i class="fa fa-calendar"></i> APR·15</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="proj-top">
+              <span class="proj-tag" style="background:rgba(255,179,64,.08);color:#ffb340;border:1px solid rgba(255,179,64,.2)">DEV</span>
+              <div class="proj-menu"><i class="fa fa-ellipsis-v"></i></div>
+            </div>
+            <h4>API v3 LAUNCH</h4>
+            <p>Build and deploy the next-generation REST API infrastructure.</p>
+            <div class="proj-prog">
+              <div class="prog-bar">
+                <div class="prog-fill" style="width:45%;background:linear-gradient(90deg,#ffb340,rgba(255,179,64,.4));color:#ffb340"></div>
+              </div>
+              <span>45%</span>
+            </div>
+            <div class="proj-footer">
+              <div class="team-stack">
+                <div class="mini-av">DM</div><div class="mini-av">EK</div>
+              </div>
+              <span class="proj-date"><i class="fa fa-calendar"></i> MAY·01</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="proj-top">
+              <span class="proj-tag" style="background:rgba(48,209,88,.07);color:#30d158;border:1px solid rgba(48,209,88,.2)">MARKETING</span>
+              <div class="proj-menu"><i class="fa fa-ellipsis-v"></i></div>
+            </div>
+            <h4>Q2 CAMPAIGN</h4>
+            <p>Plan and execute the Q2 growth &amp; acquisition campaign.</p>
+            <div class="proj-prog">
+              <div class="prog-bar">
+                <div class="prog-fill" style="width:90%;background:linear-gradient(90deg,#30d158,rgba(48,209,88,.4));color:#30d158"></div>
+              </div>
+              <span>90%</span>
+            </div>
+            <div class="proj-footer">
+              <div class="team-stack">
+                <div class="mini-av">FP</div><div class="mini-av">GM</div><div class="mini-av">HR</div>
+              </div>
+              <span class="proj-date"><i class="fa fa-calendar"></i> MAR·31</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── USERS ─── -->
+      <section class="dash-section" id="sec-users">
+        <div class="section-head">
+          <div><h2>USERS</h2><p>// Operator management &amp; access control</p></div>
+          <button class="btn-primary sm">+ INVITE OPERATOR</button>
+        </div>
+        <div class="table-card">
+          <div class="table-filters">
+            <div class="input-wrap sm">
+              <i class="fa fa-search"></i>
+              <input type="text" placeholder="Search operators…"/>
+            </div>
+            <select class="filter-select">
+              <option>ALL ROLES</option>
+              <option>ADMIN</option>
+              <option>MEMBER</option>
+              <option>VIEWER</option>
+            </select>
+          </div>
+          <table class="data-table full">
+            <thead>
+              <tr>
+                <th>OPERATOR</th><th>ROLE</th><th>STATUS</th><th>JOINED</th><th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="avatar-cell">
+                    <div class="mini-av">AS</div>
+                    <div>
+                      <strong>Alice Smith</strong>
+                      <small style="color:var(--text-subtle);font-size:.72rem;display:block;font-family:var(--font-mono)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="97f6fbfef4f2d7f9f2efe2e4b9fef8">[email&#160;protected]</a></small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag info">ADMIN</span></td>
+                <td><span class="tag success">ACTIVE</span></td>
+                <td style="font-family:var(--font-mono);font-size:.76rem">JAN·12·2024</td>
+                <td>
+                  <button class="btn-icon"><i class="fa fa-edit"></i></button>
+                  &nbsp;
+                  <button class="btn-icon danger"><i class="fa fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="avatar-cell">
+                    <div class="mini-av">BJ</div>
+                    <div>
+                      <strong>Bob Johnson</strong>
+                      <small style="color:var(--text-subtle);font-size:.72rem;display:block;font-family:var(--font-mono)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7a1815183a141f020f09541315">[email&#160;protected]</a></small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag warn">MEMBER</span></td>
+                <td><span class="tag success">ACTIVE</span></td>
+                <td style="font-family:var(--font-mono);font-size:.76rem">FEB·05·2024</td>
+                <td>
+                  <button class="btn-icon"><i class="fa fa-edit"></i></button>
+                  &nbsp;
+                  <button class="btn-icon danger"><i class="fa fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="avatar-cell">
+                    <div class="mini-av">CL</div>
+                    <div>
+                      <strong>Clara Lee</strong>
+                      <small style="color:var(--text-subtle);font-size:.72rem;display:block;font-family:var(--font-mono)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b28272a392a0b252e333e38652224">[email&#160;protected]</a></small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag warn">MEMBER</span></td>
+                <td><span class="tag pending">AWAY</span></td>
+                <td style="font-family:var(--font-mono);font-size:.76rem">FEB·20·2024</td>
+                <td>
+                  <button class="btn-icon"><i class="fa fa-edit"></i></button>
+                  &nbsp;
+                  <button class="btn-icon danger"><i class="fa fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="avatar-cell">
+                    <div class="mini-av">DM</div>
+                    <div>
+                      <strong>Dan Mills</strong>
+                      <small style="color:var(--text-subtle);font-size:.72rem;display:block;font-family:var(--font-mono)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="395d585779575c414c4a175056">[email&#160;protected]</a></small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag">VIEWER</span></td>
+                <td><span class="tag fail">INACTIVE</span></td>
+                <td style="font-family:var(--font-mono);font-size:.76rem">MAR·01·2024</td>
+                <td>
+                  <button class="btn-icon"><i class="fa fa-edit"></i></button>
+                  &nbsp;
+                  <button class="btn-icon danger"><i class="fa fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── MESSAGES ─── -->
+      <section class="dash-section" id="sec-messages">
+        <div class="section-head">
+          <div><h2>MESSAGES</h2><p>// Encrypted operator communications</p></div>
+        </div>
+        <div class="messages-layout">
+          <div class="msg-list">
+            <div class="msg-search">
+              <div class="input-wrap">
+                <i class="fa fa-search"></i>
+                <input type="text" placeholder="Search transmissions…"/>
+              </div>
+            </div>
+            <div class="msg-item active" onclick="openMsg(this,'Alice Smith','Hi John, can you review the latest design mockups?')">
+              <div class="mini-av">AS</div>
+              <div class="msg-preview">
+                <strong>Alice Smith</strong>
+                <span>Hi John, can you review…</span>
+                <small>2m</small>
+              </div>
+              <span class="msg-dot"></span>
+            </div>
+            <div class="msg-item" onclick="openMsg(this,'Bob Johnson','When is the API going live?')">
+              <div class="mini-av">BJ</div>
+              <div class="msg-preview">
+                <strong>Bob Johnson</strong>
+                <span>When is the API going…</span>
+                <small>1h</small>
+              </div>
+              <span class="msg-dot"></span>
+            </div>
+            <div class="msg-item" onclick="openMsg(this,'Clara Lee','Q2 report is ready for review!')">
+              <div class="mini-av">CL</div>
+              <div class="msg-preview">
+                <strong>Clara Lee</strong>
+                <span>Q2 report is ready…</span>
+                <small>3h</small>
+              </div>
+            </div>
+            <div class="msg-item" onclick="openMsg(this,'Dan Mills','Can we push the deadline?')">
+              <div class="mini-av">DM</div>
+              <div class="msg-preview">
+                <strong>Dan Mills</strong>
+                <span>Can we push the…</span>
+                <small>1d</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg-chat" id="msg-chat">
+            <div class="chat-header">
+              <div class="mini-av" id="chat-av">AS</div>
+              <div id="chat-name">
+                <strong>Alice Smith</strong>
+                <span>⬡ ONLINE</span>
+              </div>
+            </div>
+            <div class="chat-body" id="chat-body">
+              <div class="bubble them">Hi John, can you review the latest design mockups?</div>
+              <div class="bubble me">Sure, I'll take a look right now!</div>
+              <div class="bubble them">They're in the shared drive. Let me know your thoughts 😊</div>
+            </div>
+            <div class="chat-footer">
+              <input type="text" id="chat-input" placeholder="TRANSMIT MESSAGE…" onkeydown="sendMsg(event)"/>
+              <button class="btn-primary sm" onclick="sendMsg({key:'Enter'})">
+                <i class="fa fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SETTINGS ─── -->
+      <section class="dash-section" id="sec-settings">
+        <div class="section-head">
+          <div><h2>SETTINGS</h2><p>// System configuration &amp; preferences</p></div>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-tabs">
+            <button class="stab active" onclick="switchTab('stab-profile',this)">
+              <i class="fa fa-user"></i> Profile
+            </button>
+            <button class="stab" onclick="switchTab('stab-security',this)">
+              <i class="fa fa-shield-alt"></i> Security
+            </button>
+            <button class="stab" onclick="switchTab('stab-notifs',this)">
+              <i class="fa fa-bell"></i> Alerts
+            </button>
+            <button class="stab" onclick="switchTab('stab-billing',this)">
+              <i class="fa fa-credit-card"></i> Billing
+            </button>
+          </div>
+
+          <div class="settings-body">
+            <!-- PROFILE TAB -->
+            <div class="stab-content active" id="stab-profile">
+              <h3>PROFILE CONFIGURATION</h3>
+              <div class="profile-avatar-edit">
+                <div class="avatar-lg">JD</div>
+                <button class="btn-outline xs">UPLOAD AVATAR</button>
+              </div>
+              <div class="field-row-2">
+                <div class="field">
+                  <label>First Name</label>
+                  <div class="input-wrap"><input type="text" value="John" style="padding-left:14px"/></div>
+                </div>
+                <div class="field">
+                  <label>Last Name</label>
+                  <div class="input-wrap"><input type="text" value="Doe" style="padding-left:14px"/></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <div class="input-wrap"><input type="email" value="john@nexus.io" style="padding-left:14px"/></div>
+              </div>
+              <div class="field">
+                <label>Bio</label>
+                <textarea rows="3" placeholder="Describe your operator profile…"></textarea>
+              </div>
+              <button class="btn-primary">SAVE CONFIG</button>
+            </div>
+
+            <!-- SECURITY TAB -->
+            <div class="stab-content" id="stab-security">
+              <h3>SECURITY PROTOCOLS</h3>
+              <div class="field">
+                <label>Current Passphrase</label>
+                <div class="input-wrap"><input type="password" placeholder="••••••••" style="padding-left:14px"/></div>
+              </div>
+              <div class="field">
+                <label>New Passphrase</label>
+                <div class="input-wrap"><input type="password" placeholder="••••••••" style="padding-left:14px"/></div>
+              </div>
+              <div class="field">
+                <label>Confirm Passphrase</label>
+                <div class="input-wrap"><input type="password" placeholder="••••••••" style="padding-left:14px"/></div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Two-Factor Auth</strong>
+                  <p>Enable dual-layer authentication protocol</p>
+                </div>
+                <label class="toggle"><input type="checkbox"/><span class="slider"></span></label>
+              </div>
+              <button class="btn-primary" style="margin-top:16px">UPDATE PROTOCOLS</button>
+            </div>
+
+            <!-- NOTIFICATIONS TAB -->
+            <div class="stab-content" id="stab-notifs">
+              <h3>ALERT CONFIGURATION</h3>
+              <div class="toggle-row">
+                <div><strong>Email Notifications</strong><p>Receive updates via email channel</p></div>
+                <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Push Notifications</strong><p>Browser-level push alerts</p></div>
+                <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Weekly Digest</strong><p>Summary transmission every Monday</p></div>
+                <label class="toggle"><input type="checkbox"/><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div><strong>Marketing Signals</strong><p>Tips, updates, and promotional data</p></div>
+                <label class="toggle"><input type="checkbox"/><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <!-- BILLING TAB -->
+            <div class="stab-content" id="stab-billing">
+              <h3>SUBSCRIPTION MATRIX</h3>
+              <div class="plan-card">
+                <div>
+                  <h4>PRO TIER</h4>
+                  <p>$29 / month · Renews APR·28·2026</p>
+                </div>
+                <span class="tag success">ACTIVE</span>
+              </div>
+              <div class="field">
+                <label>Card Number</label>
+                <div class="input-wrap">
+ 
